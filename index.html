@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Το κομμωτήριό μου</title>
+  <style>
+    body { margin: 20px; background: #fff7f8; color: #333; font: 14px Arial, sans-serif; }
+    main { max-width: 360px; margin: auto; padding: 16px; background: white; border: 1px solid #e8dfe2; border-radius: 8px; }
+    h1 { margin: 0 0 14px; font-size: 21px; }
+    label { display: block; margin: 12px 0 5px; font-weight: bold; }
+    select, input, button { width: 100%; padding: 8px; font: inherit; }
+    select { border: 1px solid #ccc; border-radius: 5px; background: white; }
+    .price { display: flex; justify-content: space-between; align-items: center; }
+    input[type="range"] { padding: 0; accent-color: #df7897; }
+    .preview { margin-top: 14px; padding: 10px; text-align: center; background: #fff1f4; border-radius: 6px; }
+    #face { font-size: 38px; }
+    button { margin-top: 12px; border: 0; border-radius: 5px; background: #df7897; color: white; cursor: pointer; }
+    #result { margin: 10px 0 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Το κομμωτήριό μου</h1>
+
+    <label for="character">Πελάτισσα</label>
+    <select id="character">
+      <option>Άννα</option><option>Μαρία</option><option>Σοφία</option><option>Ελένη</option>
+    </select>
+
+    <label for="color">Χρώμα extensions</label>
+    <select id="color">
+      <option>Ροζ</option><option>Ξανθό</option><option>Μωβ</option><option>Γαλάζιο</option><option>Κόκκινο</option>
+    </select>
+
+    <label for="hair">Τύπος μαλλιών</label>
+    <select id="hair">
+      <option>Κυματιστά</option><option>Ίσια</option><option>Μπούκλες</option><option>Πλεξούδες</option>
+    </select>
+
+    <label for="price">Τιμή</label>
+    <div class="price"><span>20 €</span><strong id="amount">70 €</strong><span>180 €</span></div>
+    <input id="price" type="range" min="20" max="180" step="5" value="70">
+
+    <div class="preview">
+      <div id="face">👩🏻</div>
+      <strong id="look">Το νέο look της Άννας</strong>
+      <div id="details">Ροζ extensions · Κυματιστά μαλλιά</div>
+    </div>
+    <button id="finish" type="button">Έτοιμο!</button>
+    <p id="result" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const faces = ["👩🏻", "👩🏽", "👩🏾", "👩🏼"];
+    const character = $("character"), color = $("color"), hair = $("hair"), price = $("price");
+
+    function update() {
+      $("face").textContent = faces[character.selectedIndex];
+      $("look").textContent = `Το νέο look της ${character.value}`;
+      $("details").textContent = `${color.value} extensions · ${hair.value} μαλλιά`;
+      $("amount").textContent = `${price.value} €`;
+      $("result").textContent = "";
+    }
+
+    [character, color, hair, price].forEach(input => input.addEventListener("input", update));
+    $("finish").addEventListener("click", () => {
+      $("result").textContent = `${character.value} πλήρωσε ${price.value} €. Της άρεσε το νέο της look!`;
+    });
+    update();
+  </script>
+</body>
+</html>
